@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMemo — Saved Jobs</title>
+  <link rel="stylesheet" href="saved.css" />
+</head>
+<body>
+  <div class="page">
+
+    <div class="page-header">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#6366f1"/>
+            <path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Saved Jobs
+        </div>
+        <span class="total-badge" id="total-badge">0 jobs</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="export-btn">↓ Export</button>
+        <a href="options.html" class="btn-ghost">⚙ Settings</a>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by title, company…" />
+        <button class="clear-search hidden" id="clear-search" aria-label="Clear search">✕</button>
+      </div>
+      <select id="filter-priority">
+        <option value="">All priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="filter-status">
+        <option value="">All statuses</option>
+        <option value="saved">Saved</option>
+        <option value="applied">Applied</option>
+        <option value="interviewing">Interviewing</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+      </select>
+      <select id="sort-by">
+        <option value="savedAt_desc">Newest first</option>
+        <option value="matchScore_desc">Best match first</option>
+        <option value="userRating_desc">My rating</option>
+        <option value="company_asc">Company A–Z</option>
+      </select>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="stats-strip" id="stats-strip"></div>
+
+    <!-- Job list -->
+    <div id="job-list"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-icon">🗂</div>
+      <h2>No saved jobs yet</h2>
+      <p>Open a job portal, click the ✅ button in the bottom-right, and save roles that interest you.</p>
+    </div>
+
+    <!-- No results -->
+    <div class="empty-state hidden" id="no-results">
+      <div class="empty-icon">🔍</div>
+      <h2>No matches</h2>
+      <p>Try adjusting your search or filters.</p>
+    </div>
+
+  </div>
+
+  <script src="saved.js"></script>
+</body>
+</html>

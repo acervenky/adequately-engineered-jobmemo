@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "JobMemo",
+  "version": "1.1.0",
+  "description": "Inline job evaluation and company research — no tab switching, no copy-paste, your API key",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*",
+    "https://google.serper.dev/*",
+    "https://*.linkedin.com/jobs/*",
+    "https://*.indeed.com/*",
+    "https://*.glassdoor.com/*",
+    "https://*.wellfound.com/*",
+    "https://jobs.lever.co/*",
+    "https://boards.greenhouse.io/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://www.workatastartup.com/*",
+    "https://*.greenhouse.io/*",
+    "https://*.ashbyhq.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JobMemo",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/jobs/*",
+        "https://*.indeed.com/*",
+        "https://*.glassdoor.com/job*",
+        "https://*.glassdoor.com/Jobs/*",
+        "https://*.wellfound.com/*",
+        "https://jobs.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://www.workatastartup.com/*",
+        "https://*.ashbyhq.com/*"
+      ],
+      "js": ["lib/turndown.js", "content.js"],
+      "css": ["sidebar.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/pdf.worker.min.js", "saved.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
