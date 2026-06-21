@@ -24,6 +24,10 @@
 
 ---
 
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/62d11fa5-4457-4a8c-b167-b28c31c32cbd" autoplay loop muted playsinline width="700"></video>
+</div>
+
 ## 🆚 The Problem vs. The Adequate Solution
 
 You know the workflow.
